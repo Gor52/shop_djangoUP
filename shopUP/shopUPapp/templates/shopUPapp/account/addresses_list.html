@@ -1,0 +1,50 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Мои адреса | FreshMarket{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+    <h2>Мои адреса доставки</h2>
+    <p class="text-muted">Управляйте сохранёнными адресами для быстрого оформления заказов.</p>
+</div>
+
+<section class="card">
+    {% if addresses %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Адрес</th>
+                        <th>Комментарий</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for addr in addresses %}
+                        <tr>
+                            <td>
+                                {{ addr.city }}, ул. {{ addr.street }}, д. {{ addr.house }}{% if addr.apartment %}, кв. {{ addr.apartment }}{% endif %}
+                            </td>
+                            <td>{{ addr.comment|default:"—" }}</td>
+                            <td class="actions">
+                                <a class="btn btn-outline btn-sm" href="{% url 'shopUPapp:address_edit' addr.id %}">Изменить</a>
+                                <a class="btn btn-danger btn-sm" href="{% url 'shopUPapp:address_delete' addr.id %}">Удалить</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📍</div>
+            <h3>Адресов пока нет</h3>
+            <p class="text-muted">Добавьте адрес, чтобы быстрее оформлять заказы.</p>
+        </div>
+    {% endif %}
+
+    <div class="form-actions" style="margin-top: 16px;">
+        <a class="btn btn-primary" href="{% url 'shopUPapp:address_create' %}">+ Добавить адрес</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}{{ action }} {{ single }} | Панель FreshMarket{% endblock %}
+
+{% block content %}
+<p class="panel-breadcrumb">
+    <a href="{% url 'shopUPapp:panel_home' %}">Панель</a> /
+    <a href="{% url 'shopUPapp:panel_list' model_name %}">{{ title }}</a> /
+    {{ action }}
+</p>
+
+<section class="card form-card">
+    <h2>{{ action }} {{ single }}</h2>
+    <p class="text-muted">{{ title }}</p>
+
+    <form method="post" class="panel-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        {% if model_name == 'products' %}
+            <div class="image-preview-box">
+                <p class="image-preview-title">Предпросмотр изображения товара</p>
+                <img
+                    id="product-image-preview"
+                    src="{% if form.instance.pk and form.instance.image_url %}{{ form.instance.image_url }}{% endif %}"
+                    alt="Изображение товара"
+                    class="product-preview-img"
+                    {% if not form.instance.pk or not form.instance.image_url %}style="display:none"{% endif %}
+                >
+                <p id="product-image-empty" class="text-muted" {% if form.instance.pk and form.instance.image_url %}style="display:none"{% endif %}>
+                    Укажите ссылку в поле «Ссылка на изображение», чтобы увидеть картинку.
+                </p>
+            </div>
+        {% endif %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a class="btn btn-outline" href="{% url 'shopUPapp:panel_list' model_name %}">Вернуться к списку</a>
+        </div>
+    </form>
+</section>
+
+{% if model_name == 'products' %}
+<script>
+    (function () {
+        const input = document.getElementById('id_image_url');
+        const preview = document.getElementById('product-image-preview');
+        const empty = document.getElementById('product-image-empty');
+
+        if (!input || !preview || !empty) return;
+
+        function togglePreview(value) {
+            const url = (value || '').trim();
+            if (!url) {
+                preview.style.display = 'none';
+                preview.removeAttribute('src');
+                empty.style.display = 'block';
+                return;
+            }
+            preview.src = url;
+            preview.style.display = 'block';
+            empty.style.display = 'none';
+        }
+
+        preview.addEventListener('error', function () {
+            preview.style.display = 'none';
+            empty.style.display = 'block';
+        });
+
+        input.addEventListener('input', function (event) {
+            togglePreview(event.target.value);
+        });
+
+        togglePreview(input.value);
+    })();
+</script>
+{% endif %}
+{% endblock %}

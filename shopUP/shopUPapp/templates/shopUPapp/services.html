@@ -1,0 +1,52 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Услуги | FreshMarket{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+    <h2>Наши услуги</h2>
+    <p>Выберите удобный способ получения заказа — мы подстроимся под ваш график.</p>
+</div>
+
+<div class="grid-3">
+    <article class="service-card">
+        <div class="card-icon" aria-hidden="true">⚡</div>
+        <h3>Экспресс-доставка</h3>
+        <p>Привозим заказ за 60–90 минут в пределах города — когда нужно срочно.</p>
+    </article>
+    <article class="service-card">
+        <div class="card-icon" aria-hidden="true">📅</div>
+        <h3>Плановая доставка</h3>
+        <p>Выбирайте удобный интервал времени на сегодня или завтра.</p>
+    </article>
+    <article class="service-card">
+        <div class="card-icon" aria-hidden="true">🏪</div>
+        <h3>Самовывоз</h3>
+        <p>Заберите собранный заказ в ближайшей точке выдачи без ожидания курьера.</p>
+    </article>
+</div>
+
+<section class="card card-accent">
+    <h3>Подписка на наборы</h3>
+    <p class="text-muted" style="margin-top: 0;">
+        Еженедельные наборы продуктов по выгодной цене — овощи, молочное, основа для ужина.
+        Оформите один раз и получайте свежие продукты по расписанию.
+    </p>
+    <ul class="feature-list">
+        <li>
+            <span class="fi" aria-hidden="true">💰</span>
+            <div>
+                <strong>Выгодная цена</strong>
+                <span>Скидка до 15% при оформлении подписки на 4 недели.</span>
+            </div>
+        </li>
+        <li>
+            <span class="fi" aria-hidden="true">🔄</span>
+            <div>
+                <strong>Гибкое расписание</strong>
+                <span>Меняйте состав набора или пропускайте неделю в личном кабинете.</span>
+            </div>
+        </li>
+    </ul>
+</section>
+{% endblock %}

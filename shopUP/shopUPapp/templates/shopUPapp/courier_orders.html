@@ -1,0 +1,50 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Мои доставки | FreshMarket{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+    <h2>Мои доставки</h2>
+    <p>Список заказов, назначенных текущему курьеру.</p>
+</div>
+
+<section class="card">
+    {% if orders %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Покупатель</th>
+                        <th>Адрес</th>
+                        <th>Интервал</th>
+                        <th>Статус</th>
+                        <th>Оплата</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>#{{ order.id }}</td>
+                            <td>{{ order.customer }}</td>
+                            <td>{{ order.address }}</td>
+                            <td>{{ order.delivery_slot|default:"Не выбран" }}</td>
+                            <td>{{ order.get_status_display }}</td>
+                            <td>{{ order.get_payment_status_display }}</td>
+                            <td>{{ order.total_price }} ₽</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🚚</div>
+            <h3>Доставок пока нет</h3>
+            <p class="text-muted">Менеджер ещё не назначил вам заказы.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Удаление | Панель FreshMarket{% endblock %}
+
+{% block content %}
+<p class="panel-breadcrumb">
+    <a href="{% url 'shopUPapp:panel_home' %}">Панель</a> /
+    <a href="{% url 'shopUPapp:panel_list' model_name %}">{{ title }}</a> /
+    Удаление
+</p>
+
+<section class="card delete-card">
+    <h2>Удаление {{ single }}</h2>
+
+    <div class="warning-box">
+        <span class="wb-icon" aria-hidden="true">⚠️</span>
+        <p class="warning-text">Вы действительно хотите удалить эту запись? Это действие нельзя отменить.</p>
+    </div>
+
+    <p class="delete-object"><strong>{{ object }}</strong></p>
+
+    <form method="post" class="delete-actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a class="btn btn-outline" href="{% url 'shopUPapp:panel_list' model_name %}">Вернуться к списку</a>
+    </form>
+</section>
+{% endblock %}

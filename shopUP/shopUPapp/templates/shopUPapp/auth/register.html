@@ -1,0 +1,20 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Регистрация | FreshMarket{% endblock %}
+
+{% block content %}
+<section class="card auth-card">
+    <h2>Регистрация покупателя</h2>
+    <p class="text-muted">Создайте аккаунт, чтобы добавлять товары в корзину и оформлять заказы.</p>
+
+    <form method="post" class="panel-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            <a href="{% url 'shopUPapp:login' %}" class="btn btn-outline">Уже есть аккаунт</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

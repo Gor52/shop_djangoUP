@@ -1,0 +1,70 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Корзина | FreshMarket{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+    <h2>Корзина</h2>
+    <p>Проверьте товары перед оформлением заказа.</p>
+</div>
+
+{% if items %}
+    <section class="card">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Сумма</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.product.price }} ₽</td>
+
+                            <td>
+                                <form method="post" action="{% url 'shopUPapp:update_cart' item.product.id %}">
+                                    {% csrf_token %}
+                                    <input class="qty-input" type="number" name="quantity" min="1" value="{{ item.quantity }}">
+                                    <button type="submit" class="btn btn-outline btn-sm">Обновить</button>
+                                </form>
+                            </td>
+
+                            <td>{{ item.subtotal }} ₽</td>
+
+                            <td>
+                                <a href="{% url 'shopUPapp:remove_from_cart' item.product.id %}" class="btn btn-danger btn-sm">Удалить</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card cart-total">
+        <strong>Итого: {{ total }} ₽</strong>
+        {% if active_order %}
+            <div class="message warning" style="margin-top: 10px;">
+                У вас уже есть активный заказ №{{ active_order.id }}. Новый заказ можно оформить после завершения или отмены текущего.
+            </div>
+            <a href="{% url 'shopUPapp:order_detail' active_order.id %}" class="btn btn-primary">Перейти к заказу</a>
+        {% else %}
+            <a href="{% url 'shopUPapp:checkout' %}" class="btn btn-primary">Оформить заказ</a>
+        {% endif %}
+    </section>
+{% else %}
+    <section class="card empty-state">
+        <div class="empty-icon">🛒</div>
+        <h3>Корзина пустая</h3>
+        <p class="text-muted">Добавьте товары из каталога, чтобы оформить заказ.</p>
+        <a href="{% url 'shopUPapp:catalog' %}" class="btn btn-primary">Перейти в каталог</a>
+    </section>
+{% endif %}
+{% endblock %}

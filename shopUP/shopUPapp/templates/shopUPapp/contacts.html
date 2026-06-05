@@ -1,0 +1,43 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Контакты | FreshMarket{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+    <h2>Контакты</h2>
+    <p>Свяжитесь с нами — служба поддержки работает ежедневно.</p>
+</div>
+
+<section class="card">
+    <div class="contact-grid">
+        <div class="contact-item">
+            <span class="ci-icon" aria-hidden="true">📞</span>
+            <div>
+                <strong>Телефон</strong>
+                <span>+7 (999) 123-45-67</span>
+            </div>
+        </div>
+        <div class="contact-item">
+            <span class="ci-icon" aria-hidden="true">✉️</span>
+            <div>
+                <strong>Email</strong>
+                <span>support@freshmarket.local</span>
+            </div>
+        </div>
+        <div class="contact-item">
+            <span class="ci-icon" aria-hidden="true">📍</span>
+            <div>
+                <strong>Адрес</strong>
+                <span>Москва, ул. Примерная, д. 10</span>
+            </div>
+        </div>
+        <div class="contact-item">
+            <span class="ci-icon" aria-hidden="true">🕐</span>
+            <div>
+                <strong>Время работы</strong>
+                <span>Ежедневно с 08:00 до 23:00</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

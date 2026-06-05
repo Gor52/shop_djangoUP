@@ -1,0 +1,75 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Оформление заказа | FreshMarket{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+    <h2>Оформление заказа</h2>
+    <p>Проверьте состав заказа, выберите интервал доставки и способ оплаты.</p>
+</div>
+
+<section class="card">
+    <h3>Состав заказа</h3>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.subtotal }} ₽</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 12px;">
+        <p><strong>Итого: {{ total }} ₽</strong></p>
+        {% if discount_amount and discount_amount > 0 %}
+            <p style="color: #16a34a;"><strong>Скидка по промокоду: −{{ discount_amount }} ₽</strong></p>
+            <p><strong>К оплате: {{ final_total }} ₽</strong></p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="card form-card">
+    <h3>Данные для доставки и оплаты</h3>
+
+    <form method="post" class="panel-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="message error">
+                {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <p>
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <span style="color: #dc2626; font-size: 0.85rem;">
+                        {% for e in field.errors %}{{ e }}{% endfor %}
+                    </span>
+                {% endif %}
+            </p>
+        {% endfor %}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+            <a href="{% url 'shopUPapp:cart' %}" class="btn btn-outline">Вернуться в корзину</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

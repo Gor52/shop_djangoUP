@@ -1,0 +1,23 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}{{ title }} | FreshMarket{% endblock %}
+
+{% block content %}
+<p class="panel-breadcrumb">
+    <a href="{% url 'shopUPapp:address_list' %}">Мои адреса</a> / {{ title }}
+</p>
+
+<section class="card form-card">
+    <h2>{{ title }}</h2>
+
+    <form method="post" class="panel-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="{% url 'shopUPapp:address_list' %}" class="btn btn-outline">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

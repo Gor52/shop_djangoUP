@@ -1,0 +1,28 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Удаление адреса | FreshMarket{% endblock %}
+
+{% block content %}
+<p class="panel-breadcrumb">
+    <a href="{% url 'shopUPapp:address_list' %}">Мои адреса</a> / Удаление
+</p>
+
+<section class="card delete-card">
+    <h2>Удалить адрес</h2>
+
+    <div class="warning-box">
+        <span class="wb-icon" aria-hidden="true">⚠️</span>
+        <p class="warning-text">Вы действительно хотите удалить этот адрес? Это действие нельзя отменить.</p>
+    </div>
+
+    <p class="delete-object">
+        <strong>{{ address.city }}, ул. {{ address.street }}, д. {{ address.house }}{% if address.apartment %}, кв. {{ address.apartment }}{% endif %}</strong>
+    </p>
+
+    <form method="post" class="delete-actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a href="{% url 'shopUPapp:address_list' %}" class="btn btn-outline">Отмена</a>
+    </form>
+</section>
+{% endblock %}

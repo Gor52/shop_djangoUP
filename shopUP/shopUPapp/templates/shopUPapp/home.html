@@ -1,0 +1,70 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}Главная | FreshMarket{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-inner">
+        <h2>Добро пожаловать в FreshMarket Online!</h2>
+        <p>
+            Свежие продукты из онлайн-супермаркета — прямо к вашей двери.
+            Оформите заказ за пару минут и выберите удобное время доставки.
+        </p>
+        <div class="hero-tags">
+            <span class="tag">🥕 Овощи и фрукты</span>
+            <span class="tag">🥛 Молочные продукты</span>
+            <span class="tag">⚡ Доставка от 60 мин</span>
+        </div>
+    </div>
+</section>
+
+<div class="page-intro">
+    <h2>Популярные категории</h2>
+    <p>Выбирайте из свежих отделов — мы соберём заказ в день оформления.</p>
+</div>
+
+<div class="grid-3">
+    <article class="category-card">
+        <div class="card-icon" aria-hidden="true">🥬</div>
+        <h3>Овощи и фрукты</h3>
+        <p>Сезонные и фермерские продукты каждый день — только свежий урожай.</p>
+    </article>
+    <article class="category-card">
+        <div class="card-icon" aria-hidden="true">🧀</div>
+        <h3>Молочные продукты</h3>
+        <p>Молоко, сыры, йогурты от проверенных брендов с контролем сроков.</p>
+    </article>
+    <article class="category-card">
+        <div class="card-icon" aria-hidden="true">🍽️</div>
+        <h3>Быстрые ужины</h3>
+        <p>Готовые наборы для вкусного домашнего ужина без лишних хлопот.</p>
+    </article>
+</div>
+
+<section class="card card-accent">
+    <h3>Почему выбирают нас</h3>
+    <ul class="feature-list">
+        <li>
+            <span class="fi" aria-hidden="true">✓</span>
+            <div>
+                <strong>Свежесть гарантирована</strong>
+                <span>Контролируем сроки годности на каждом этапе сборки.</span>
+            </div>
+        </li>
+        <li>
+            <span class="fi" aria-hidden="true">⏱</span>
+            <div>
+                <strong>Быстрая доставка</strong>
+                <span>Экспресс за 60–90 минут или удобный интервал на сегодня.</span>
+            </div>
+        </li>
+        <li>
+            <span class="fi" aria-hidden="true">📦</span>
+            <div>
+                <strong>Аккуратная упаковка</strong>
+                <span>Хрупкие и замороженные товары доставляем в целости.</span>
+            </div>
+        </li>
+    </ul>
+</section>
+{% endblock %}

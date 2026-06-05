@@ -1,0 +1,149 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}{{ product.name }} | FreshMarket{% endblock %}
+
+{% block content %}
+<p class="panel-breadcrumb">
+    <a href="{% url 'shopUPapp:catalog' %}">Каталог</a> / {{ product.name }}
+</p>
+
+<section class="card">
+    <div class="grid-3">
+        <div>
+            {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image" style="height:260px;border-radius:14px;">
+            {% else %}
+                <div class="product-image" style="height:260px;border-radius:14px;"></div>
+            {% endif %}
+        </div>
+
+        <div style="grid-column: span 2;">
+            <h2>{{ product.name }}</h2>
+            <p class="text-muted">{{ product.description|default:"Описание товара отсутствует." }}</p>
+
+            <p><strong>Категория:</strong> {{ product.category }}</p>
+            <p><strong>Поставщик:</strong> {{ product.supplier|default:"Не указан" }}</p>
+            <p><strong>На складе:</strong> {{ product.stock }}</p>
+
+            <div class="product-price">{{ product.price }} ₽</div>
+
+            {% if user.is_authenticated and user.profile.role.code == 'customer' %}
+                <a href="{% url 'shopUPapp:add_to_cart' product.id %}" class="btn btn-primary">
+                    Добавить в корзину
+                </a>
+            {% elif not user.is_authenticated %}
+                <a href="{% url 'shopUPapp:login' %}" class="btn btn-primary">
+                    Войти для покупки
+                </a>
+            {% else %}
+                <span class="btn btn-outline">
+                    Покупка недоступна для вашей роли
+                </span>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h3>Отзывы о товаре</h3>
+
+    {% if reviews %}
+        <ul class="review-list">
+            {% for review in reviews %}
+                <li class="review-item">
+                    <div class="review-header">
+                        <strong class="review-author">{{ review.customer.full_name }}</strong>
+                        <span class="review-rating">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= review.rating %}⭐{% endif %}
+                            {% endfor %}
+                            {{ review.rating }}/5
+                        </span>
+                        <span class="text-muted" style="font-size:0.82rem;">{{ review.created_at|date:"d.m.Y H:i" }}</span>
+                    </div>
+                    {% if review.text %}
+                        <p class="review-text">{{ review.text }}</p>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">Отзывов пока нет. Будьте первым!</p>
+    {% endif %}
+</section>
+
+{% if user.is_authenticated and user.profile.role.code == 'customer' %}
+<section class="card form-card">
+    <h3>Оставить отзыв</h3>
+
+    <form method="post" class="panel-form">
+        {% csrf_token %}
+
+        <p>
+            <label for="id_rating">Оценка (1 — плохо, 5 — отлично):</label>
+            <input
+                id="id_rating"
+                name="rating"
+                type="number"
+                min="1"
+                max="5"
+                required
+                class="form-control"
+                style="width: 100px;"
+            >
+        </p>
+
+        <p>
+            <label for="id_text">Текст отзыва (необязательно):</label>
+            <textarea id="id_text" name="text" class="form-control" rows="3"></textarea>
+        </p>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Отправить отзыв</button>
+        </div>
+    </form>
+</section>
+{% elif not user.is_authenticated %}
+<section class="card">
+    <p class="text-muted">
+        Чтобы оставить отзыв, <a href="{% url 'shopUPapp:login' %}">войдите</a> на сайт.
+    </p>
+</section>
+{% endif %}
+
+<style>
+    .review-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .review-item {
+        border-bottom: 1px solid var(--border, #e2e8f0);
+        padding-bottom: 14px;
+    }
+    .review-item:last-child {
+        border-bottom: none;
+    }
+    .review-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+    }
+    .review-author {
+        font-size: 0.95rem;
+    }
+    .review-rating {
+        color: #d97706;
+        font-size: 0.9rem;
+    }
+    .review-text {
+        margin: 4px 0 0 0;
+        color: #374151;
+    }
+</style>
+{% endblock %}

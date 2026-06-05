@@ -1,0 +1,87 @@
+{% extends "shopUPapp/base.html" %}
+
+{% block title %}{{ title }} | Панель FreshMarket{% endblock %}
+
+{% block content %}
+<p class="panel-breadcrumb">
+    <a href="{% url 'shopUPapp:panel_home' %}">Панель</a> / {{ title }}
+</p>
+
+<section class="card">
+    <div class="list-header">
+        <div>
+            <h2>{{ title }}</h2>
+            <p class="text-muted">Управление: {{ single }}</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'shopUPapp:panel_create' model_name %}">+ Добавить</a>
+    </div>
+</section>
+
+<section class="card">
+    {% if objects %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название / объект</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for obj in objects %}
+                        <tr>
+                            <td><strong>#{{ obj.id }}</strong></td>
+
+                            <td>
+                                <div class="object-cell">
+                                    {% if model_name == 'products' and obj.image_url %}
+                                        <img
+                                            src="{{ obj.image_url }}"
+                                            alt="{{ obj.name|default:obj }}"
+                                            class="product-thumb"
+                                            onerror="this.style.display='none';"
+                                        >
+                                    {% endif %}
+
+                                    <span>{{ obj.name|default:obj }}</span>
+                                </div>
+                            </td>
+
+                            <td class="actions">
+                                {% if model_name == 'orders' %}
+                                    <a class="btn btn-outline btn-sm" href="{% url 'shopUPapp:panel_order_detail' obj.id %}">
+                                        Подробнее
+                                    </a>
+                                {% endif %}
+
+                                <a class="btn btn-outline btn-sm" href="{% url 'shopUPapp:panel_update' model_name obj.id %}">
+                                    Редактировать
+                                </a>
+
+                                {% if model_name == 'users' %}
+                                    <a class="btn btn-outline btn-sm" href="{% url 'shopUPapp:panel_change_password' obj.id %}">
+                                        Изменить пароль
+                                    </a>
+                                {% endif %}
+
+                                <a class="btn btn-danger btn-sm" href="{% url 'shopUPapp:panel_delete' model_name obj.id %}">
+                                    Удалить
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">📭</div>
+            <h3>Записей пока нет</h3>
+            <p class="text-muted">Начните с добавления первой записи в этот раздел.</p>
+            <a class="btn btn-primary" href="{% url 'shopUPapp:panel_create' model_name %}">+ Добавить</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
